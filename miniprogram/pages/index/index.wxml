@@ -1,0 +1,61 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- 头部标题区域 -->
+  <view class="header">
+    <image class="logo" src="/images/logo.png" mode="aspectFit"></image>
+    <view class="title">自动化实验教学中心</view>
+    <view class="subtitle">自动化实验安全准入系统</view>
+  </view>
+
+  <!-- 扫码提示 -->
+  <view class="scan-section" wx:if="{{!showLogin}}">
+    <view class="scan-icon-wrap" bindtap="scanQRCode">
+      <image class="scan-icon" src="/images/scan.png" mode="aspectFit"></image>
+    </view>
+    <view class="scan-tip">请扫描实验室门口二维码</view>
+    <button class="btn-scan" bindtap="scanQRCode">扫描二维码</button>
+    <view class="divider">
+      <view class="divider-line"></view>
+      <text class="divider-text">或</text>
+      <view class="divider-line"></view>
+    </view>
+    <button class="btn-manual" bindtap="showManualLogin">手动输入信息</button>
+  </view>
+
+  <!-- 登录表单 -->
+  <view class="login-section" wx:if="{{showLogin}}">
+    <view class="lab-info" wx:if="{{labRoom}}">
+      <text class="lab-label">当前实验室：</text>
+      <text class="lab-name">{{labRoom}}</text>
+    </view>
+    
+    <view class="form-group">
+      <view class="form-label">学号</view>
+      <input class="form-input" placeholder="请输入学号" bindinput="onStudentIdInput" value="{{studentId}}" type="number"/>
+    </view>
+    
+    <view class="form-group">
+      <view class="form-label">姓名</view>
+      <input class="form-input" placeholder="请输入姓名" bindinput="onStudentNameInput" value="{{studentName}}"/>
+    </view>
+
+    <view class="form-group" wx:if="{{!labRoom}}">
+      <view class="form-label">实验室</view>
+      <picker mode="selector" range="{{labList}}" bindchange="onLabChange">
+        <view class="form-input picker-input">
+          {{selectedLab || '请选择实验室'}}
+          <text class="arrow">▼</text>
+        </view>
+      </picker>
+    </view>
+
+    <button class="btn-start" bindtap="startQuiz" disabled="{{!canStart}}">开始答题</button>
+    
+    <view class="back-link" bindtap="backToScan">← 返回扫码</view>
+  </view>
+
+  <!-- 底部信息 -->
+  <view class="footer">
+    <text>© 自动化实验教学中心</text>
+  </view>
+</view>

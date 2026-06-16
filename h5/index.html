@@ -10,8 +10,18 @@
     <div class="app" id="app">
         <!-- 首页/登录页 -->
         <div class="page page-index active" id="page-index">
+            <div class="top-bar">
+                <div class="top-bar-left">
+                    <img src="images/logo.png" alt="大连海事大学" class="top-logo" onerror="this.style.display='none'">
+                    <span class="top-title">自动化实验室安全准入系统</span>
+                </div>
+                <div class="top-bar-right">
+                    <div class="menu-icon">
+                        <span></span><span></span><span></span>
+                    </div>
+                </div>
+            </div>
             <div class="header">
-                <img src="images/logo.png" alt="大连海事大学" class="logo" onerror="this.style.display='none'">
                 <h1 class="title">大连海事大学</h1>
                 <h2 class="subtitle">自动化实验室安全准入系统</h2>
             </div>
@@ -50,6 +60,17 @@
 
         <!-- 答题页 -->
         <div class="page page-quiz" id="page-quiz">
+            <div class="top-bar">
+                <div class="top-bar-left">
+                    <img src="images/logo.png" alt="大连海事大学" class="top-logo" onerror="this.style.display='none'">
+                    <span class="top-title">自动化实验室安全准入系统</span>
+                </div>
+                <div class="top-bar-right">
+                    <div class="menu-icon">
+                        <span></span><span></span><span></span>
+                    </div>
+                </div>
+            </div>
             <div class="progress-bar">
                 <div class="progress-fill" id="progress-fill"></div>
             </div>
@@ -81,6 +102,17 @@
 
         <!-- 结果页 -->
         <div class="page page-result" id="page-result">
+            <div class="top-bar">
+                <div class="top-bar-left">
+                    <img src="images/logo.png" alt="大连海事大学" class="top-logo" onerror="this.style.display='none'">
+                    <span class="top-title">自动化实验室安全准入系统</span>
+                </div>
+                <div class="top-bar-right">
+                    <div class="menu-icon">
+                        <span></span><span></span><span></span>
+                    </div>
+                </div>
+            </div>
             <div class="result-card" id="result-card">
                 <div class="result-icon" id="result-icon">✓</div>
                 <div class="result-title" id="result-title">恭喜通过！</div>
@@ -131,6 +163,39 @@
                 <button class="btn btn-primary" onclick="goHome()">返回首页</button>
             </div>
         </div>
+    </div>
+
+    <!-- 侧边栏菜单 -->
+    <div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <img src="images/logo.png" alt="" class="sidebar-logo" onerror="this.style.display='none'">
+            <span>自动化实验室安全准入系统</span>
+        </div>
+        <div class="sidebar-menu">
+            <a class="sidebar-item" onclick="closeSidebar();goHome()">
+                <span class="sidebar-icon">🏠</span>首页
+            </a>
+            <a class="sidebar-item" onclick="closeSidebar();showMyRecords()">
+                <span class="sidebar-icon">📋</span>我的答题记录
+            </a>
+            <a class="sidebar-item" href="admin.html">
+                <span class="sidebar-icon">📊</span>管理后台
+            </a>
+            <a class="sidebar-item" onclick="closeSidebar();showAbout()">
+                <span class="sidebar-icon">ℹ️</span>关于系统
+            </a>
+        </div>
+    </div>
+
+    <!-- 我的记录弹窗 -->
+    <div class="modal-overlay" id="modal-overlay" onclick="closeModal()"></div>
+    <div class="modal" id="modal-records">
+        <div class="modal-header">
+            <span>我的答题记录</span>
+            <span class="modal-close" onclick="closeModal()">✕</span>
+        </div>
+        <div class="modal-body" id="modal-body"></div>
     </div>
 
     <script src="js/questions.js"></script>

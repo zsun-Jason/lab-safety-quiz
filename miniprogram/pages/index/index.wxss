@@ -1,0 +1,218 @@
+/* pages/index/index.wxss */
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60rpx 40rpx;
+  background: linear-gradient(180deg, #1a73e8 0%, #1565c0 40%, #f5f5f5 40%);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 60rpx;
+}
+
+.logo {
+  width: 120rpx;
+  height: 120rpx;
+  margin-bottom: 20rpx;
+}
+
+.title {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #ffffff;
+  margin-bottom: 12rpx;
+}
+
+.subtitle {
+  font-size: 32rpx;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* 扫码区域 */
+.scan-section {
+  width: 100%;
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 60rpx 40rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.scan-icon-wrap {
+  width: 200rpx;
+  height: 200rpx;
+  border: 4rpx dashed #1a73e8;
+  border-radius: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 30rpx;
+}
+
+.scan-icon {
+  width: 120rpx;
+  height: 120rpx;
+}
+
+.scan-tip {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 40rpx;
+}
+
+.btn-scan {
+  width: 100%;
+  height: 88rpx;
+  line-height: 88rpx;
+  background: #1a73e8;
+  color: #ffffff;
+  font-size: 32rpx;
+  border-radius: 44rpx;
+  border: none;
+  margin-bottom: 30rpx;
+}
+
+.btn-scan:active {
+  background: #1565c0;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin: 20rpx 0;
+}
+
+.divider-line {
+  flex: 1;
+  height: 1rpx;
+  background: #e0e0e0;
+}
+
+.divider-text {
+  padding: 0 20rpx;
+  color: #999;
+  font-size: 24rpx;
+}
+
+.btn-manual {
+  width: 100%;
+  height: 88rpx;
+  line-height: 88rpx;
+  background: #ffffff;
+  color: #1a73e8;
+  font-size: 32rpx;
+  border-radius: 44rpx;
+  border: 2rpx solid #1a73e8;
+}
+
+/* 登录表单区域 */
+.login-section {
+  width: 100%;
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 50rpx 40rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.lab-info {
+  background: #e3f2fd;
+  border-radius: 12rpx;
+  padding: 20rpx 24rpx;
+  margin-bottom: 40rpx;
+  display: flex;
+  align-items: center;
+}
+
+.lab-label {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.lab-name {
+  font-size: 28rpx;
+  color: #1a73e8;
+  font-weight: bold;
+}
+
+.form-group {
+  margin-bottom: 36rpx;
+}
+
+.form-label {
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 12rpx;
+  font-weight: 500;
+}
+
+.form-input {
+  width: 100%;
+  height: 88rpx;
+  border: 2rpx solid #e0e0e0;
+  border-radius: 12rpx;
+  padding: 0 24rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+}
+
+.form-input:focus {
+  border-color: #1a73e8;
+}
+
+.picker-input {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  line-height: 88rpx;
+  color: #999;
+}
+
+.arrow {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.btn-start {
+  width: 100%;
+  height: 88rpx;
+  line-height: 88rpx;
+  background: #1a73e8;
+  color: #ffffff;
+  font-size: 34rpx;
+  font-weight: bold;
+  border-radius: 44rpx;
+  border: none;
+  margin-top: 20rpx;
+}
+
+.btn-start:active {
+  background: #1565c0;
+}
+
+.btn-start[disabled] {
+  background: #bdbdbd;
+  color: #ffffff;
+}
+
+.back-link {
+  text-align: center;
+  margin-top: 30rpx;
+  color: #1a73e8;
+  font-size: 26rpx;
+}
+
+/* 底部 */
+.footer {
+  margin-top: auto;
+  padding-top: 40rpx;
+  font-size: 22rpx;
+  color: #999;
+}

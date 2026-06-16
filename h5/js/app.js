@@ -21,6 +21,10 @@ let state = {
 document.addEventListener('DOMContentLoaded', () => {
   initFromURL();
   bindEvents();
+  // 绑定所有菜单按钮
+  document.querySelectorAll('.menu-icon').forEach(el => {
+    el.addEventListener('click', toggleSidebar);
+  });
 });
 
 function initFromURL() {
@@ -325,6 +329,30 @@ function showResultPage() {
 
   // 保存到 localStorage
   saveRecord(passed, timeStr);
+
+  // 提交到后台
+  submitToServer(passed);
+}
+
+async function submitToServer(passed) {
+  try {
+    await fetch('/api/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        studentId: state.studentId,
+        studentName: state.studentName,
+        labRoom: state.labRoom,
+        score: state.score,
+        correctCount: state.correctCount,
+        totalCount: state.questions.length,
+        passed: passed,
+        timeSpent: state.timer
+      })
+    });
+  } catch (e) {
+    console.log('后台提交失败，记录已保存到本地', e);
+  }
 }
 
 function saveRecord(passed, timeStr) {
@@ -383,4 +411,75 @@ function shuffleArray(arr) {
     [arr[i], arr[j]] = [arr[j], arr[i]];
   }
   return arr;
+}
+
+// ===== 侧边栏 =====
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('sidebar-overlay').classList.toggle('open');
+}
+
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebar-overlay').classList.remove('open');
+}
+
+// ===== 我的记录 =====
+async function showMyRecords() {
+  const modalOverlay = document.getElementById('modal-overlay');
+  const modal = document.getElementById('modal-records');
+  const body = document.getElementById('modal-body');
+
+  modalOverlay.classList.add('open');
+  modal.classList.add('open');
+  body.innerHTML = '<div class="record-empty">加载中...</div>';
+
+  // 先显示本地记录
+  const localRecords = JSON.parse(localStorage.getItem('quiz_records') || '[]');
+
+  if (localRecords.length === 0) {
+    body.innerHTML = '<div class="record-empty">暂无答题记录</div>';
+    return;
+  }
+
+  body.innerHTML = localRecords.map(r => `
+    <div class="record-item">
+      <div class="record-top">
+        <span class="record-lab">${r.labRoom}</span>
+        <span class="record-badge ${r.passed ? 'pass' : 'fail'}">${r.passed ? '通过' : '未通过'} ${r.score}分</span>
+      </div>
+      <div class="record-detail">
+        <span>${r.studentId} ${r.studentName}</span>
+        <span>${r.time}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.getElementById('modal-records').classList.remove('open');
+}
+
+// ===== 关于系统 =====
+function showAbout() {
+  const modalOverlay = document.getElementById('modal-overlay');
+  const modal = document.getElementById('modal-records');
+  const body = document.getElementById('modal-body');
+
+  modalOverlay.classList.add('open');
+  modal.classList.add('open');
+  body.innerHTML = `
+    <div style="text-align:center; padding:20px 0;">
+      <img src="images/logo.png" style="width:60px;height:60px;border-radius:50%;margin-bottom:12px;" onerror="this.style.display='none'">
+      <h3 style="margin-bottom:8px;">自动化实验室安全准入系统</h3>
+      <p style="color:#666;font-size:13px;margin-bottom:16px;">大连海事大学 自动化实验教学中心</p>
+      <div style="text-align:left;font-size:13px;color:#666;line-height:2;">
+        <p>本系统用于实验室安全知识考核，学生进入实验室前需扫描二维码完成安全知识答题。</p>
+        <p>• 每次随机抽取10道题</p>
+        <p>• 80分以上为通过</p>
+        <p>• 通过后获得当日准入凭证</p>
+      </div>
+    </div>
+  `;
 }

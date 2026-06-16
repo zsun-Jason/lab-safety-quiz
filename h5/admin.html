@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>管理后台 - 自动化实验室安全准入系统</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
+            background: #f0f2f5;
+            color: #333;
+            font-size: 14px;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        .navbar {
+            background: #1a73e8;
+            color: #fff;
+            padding: 14px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+        .navbar h1 { font-size: 16px; font-weight: 600; }
+        .navbar .back-link {
+            color: #fff;
+            text-decoration: none;
+            font-size: 13px;
+            background: rgba(255,255,255,0.2);
+            padding: 6px 12px;
+            border-radius: 16px;
+        }
+
+        .container { padding: 12px; padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .stat-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 14px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+        }
+        .stat-card:last-child { grid-column: span 2; }
+        .stat-label { font-size: 11px; color: #999; margin-bottom: 4px; }
+        .stat-num { font-size: 24px; font-weight: bold; }
+        .stat-num.green { color: #4caf50; }
+        .stat-num.blue { color: #1a73e8; }
+        .stat-num.orange { color: #ff9800; }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            background: #fff;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+        }
+        .tab {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            font-size: 14px;
+            color: #666;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+        }
+        .tab.active { color: #1a73e8; font-weight: 600; border-bottom-color: #1a73e8; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        /* Lab Cards */
+        .lab-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 10px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+        }
+        .lab-card-header { font-size: 14px; font-weight: 600; margin-bottom: 10px; }
+        .lab-card-stats { display: flex; justify-content: space-between; }
+        .lab-stat { text-align: center; }
+        .lab-stat-val { font-size: 18px; font-weight: bold; color: #1a73e8; }
+        .lab-stat-label { font-size: 11px; color: #999; }
+
+        /* Filter */
+        .filter-section {
+            background: #fff;
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+        }
+        .filter-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+            align-items: center;
+        }
+        .filter-row:last-child { margin-bottom: 0; }
+        .filter-row label { font-size: 13px; color: #666; white-space: nowrap; min-width: 32px; }
+        .filter-row input, .filter-row select {
+            flex: 1;
+            height: 36px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 0 10px;
+            font-size: 13px;
+            background: #fff;
+            -webkit-appearance: none;
+        }
+        .filter-btns { display: flex; gap: 8px; }
+        .btn {
+            height: 38px;
+            padding: 0 16px;
+            border: none;
+            border-radius: 19px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+        }
+        .btn-primary { background: #1a73e8; color: #fff; }
+        .btn-success { background: #4caf50; color: #fff; }
+
+        /* Record Cards */
+        .record-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+        }
+        .record-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        .record-name { font-size: 15px; font-weight: 600; margin-right: 8px; }
+        .record-score { font-size: 20px; font-weight: bold; }
+        .record-score.pass { color: #4caf50; }
+        .record-score.fail { color: #f44336; }
+        .record-mid { display: flex; gap: 16px; margin-bottom: 6px; font-size: 13px; color: #666; }
+        .record-bottom { display: flex; justify-content: space-between; font-size: 12px; color: #999; }
+        .badge { display: inline-block; padding: 2px 10px; border-radius: 10px; font-size: 11px; font-weight: 500; }
+        .badge-pass { background: #e8f5e9; color: #2e7d32; }
+        .badge-fail { background: #ffebee; color: #c62828; }
+
+        /* Pagination */
+        .pagination { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; }
+        .page-info { font-size: 12px; color: #999; }
+        .page-btns { display: flex; gap: 6px; }
+        .page-btns button {
+            min-width: 34px; height: 34px;
+            border: 1px solid #ddd; border-radius: 8px;
+            background: #fff; font-size: 13px; cursor: pointer;
+        }
+        .page-btns button.active { background: #1a73e8; color: #fff; border-color: #1a73e8; }
+        .page-btns button:disabled { opacity: 0.3; }
+
+        .empty-state { text-align: center; padding: 40px 20px; color: #999; }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h1>📊 管理后台</h1>
+        <a href="/safety/" class="back-link">← 返回</a>
+    </div>
+
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">今日答题</div>
+                <div class="stat-num blue" id="s-today-total">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">今日通过</div>
+                <div class="stat-num green" id="s-today-passed">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">总答题人次</div>
+                <div class="stat-num" id="s-total">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">总通过率</div>
+                <div class="stat-num orange" id="s-pass-rate">0%</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">平均分</div>
+                <div class="stat-num" id="s-avg-score">0</div>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <div class="tab active" onclick="switchTab('records')">答题记录</div>
+            <div class="tab" onclick="switchTab('labs')">实验室统计</div>
+        </div>
+
+        <div class="tab-content active" id="tab-records">
+            <div class="filter-section">
+                <div class="filter-row">
+                    <label>学号</label>
+                    <input type="text" id="f-sid" placeholder="搜索学号" inputmode="numeric">
+                    <label>结果</label>
+                    <select id="f-passed">
+                        <option value="">全部</option>
+                        <option value="1">通过</option>
+                        <option value="0">未通过</option>
+                    </select>
+                </div>
+                <div class="filter-row">
+                    <label>日期</label>
+                    <input type="date" id="f-start">
+                    <span style="color:#999;">至</span>
+                    <input type="date" id="f-end">
+                </div>
+                <div class="filter-btns">
+                    <button class="btn btn-primary" onclick="loadRecords(1)">🔍 查询</button>
+                    <button class="btn btn-success" onclick="exportCSV()">📥 导出</button>
+                </div>
+            </div>
+
+            <div id="record-list"><div class="empty-state">加载中...</div></div>
+
+            <div class="pagination">
+                <div class="page-info" id="page-info">共 0 条</div>
+                <div class="page-btns" id="page-btns"></div>
+            </div>
+        </div>
+
+        <div class="tab-content" id="tab-labs">
+            <div id="lab-cards"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = '/api';
+        let currentPage = 1;
+
+        function switchTab(name) {
+            document.querySelectorAll('.tab').forEach((t, i) => {
+                t.classList.toggle('active', (name === 'records' && i === 0) || (name === 'labs' && i === 1));
+            });
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.getElementById('tab-' + name).classList.add('active');
+        }
+
+        async function loadStats() {
+            try {
+                const res = await fetch(`${API_BASE}/stats`);
+                const data = await res.json();
+                document.getElementById('s-today-total').textContent = data.todayTotal;
+                document.getElementById('s-today-passed').textContent = data.todayPassed;
+                document.getElementById('s-total').textContent = data.total;
+                document.getElementById('s-pass-rate').textContent = data.passRate + '%';
+                document.getElementById('s-avg-score').textContent = data.avgScore;
+
+                document.getElementById('lab-cards').innerHTML = data.labStats.map(lab => `
+                    <div class="lab-card">
+                        <div class="lab-card-header">${lab.lab_room}</div>
+                        <div class="lab-card-stats">
+                            <div class="lab-stat"><div class="lab-stat-val">${lab.total}</div><div class="lab-stat-label">答题</div></div>
+                            <div class="lab-stat"><div class="lab-stat-val" style="color:#4caf50">${lab.passed}</div><div class="lab-stat-label">通过</div></div>
+                            <div class="lab-stat"><div class="lab-stat-val" style="color:#ff9800">${lab.total > 0 ? Math.round(lab.passed / lab.total * 100) : 0}%</div><div class="lab-stat-label">通过率</div></div>
+                            <div class="lab-stat"><div class="lab-stat-val">${Math.round(lab.avg_score)}</div><div class="lab-stat-label">平均分</div></div>
+                        </div>
+                    </div>
+                `).join('') || '<div class="empty-state">暂无数据</div>';
+            } catch (e) { console.error(e); }
+        }
+
+        async function loadRecords(page) {
+            currentPage = page || 1;
+            const params = new URLSearchParams({ page: currentPage, pageSize: 15 });
+            const sid = document.getElementById('f-sid').value.trim();
+            const passed = document.getElementById('f-passed').value;
+            const startDate = document.getElementById('f-start').value;
+            const endDate = document.getElementById('f-end').value;
+            if (sid) params.set('studentId', sid);
+            if (passed !== '') params.set('passed', passed);
+            if (startDate) params.set('startDate', startDate);
+            if (endDate) params.set('endDate', endDate);
+
+            try {
+                const res = await fetch(`${API_BASE}/records?${params}`);
+                const data = await res.json();
+                const list = document.getElementById('record-list');
+
+                if (data.records.length === 0) {
+                    list.innerHTML = '<div class="empty-state">暂无记录</div>';
+                } else {
+                    list.innerHTML = data.records.map(r => {
+                        const min = Math.floor(r.time_spent / 60);
+                        const sec = r.time_spent % 60;
+                        return `<div class="record-card">
+                            <div class="record-top">
+                                <div><span class="record-name">${r.student_name}</span><span class="badge ${r.passed ? 'badge-pass' : 'badge-fail'}">${r.passed ? '通过' : '未通过'}</span></div>
+                                <span class="record-score ${r.passed ? 'pass' : 'fail'}">${r.score}<small>分</small></span>
+                            </div>
+                            <div class="record-mid"><span>学号: ${r.student_id}</span><span>${r.correct_count}/${r.total_count}题</span><span>${min}分${sec}秒</span></div>
+                            <div class="record-bottom"><span>${r.lab_room}</span><span>${r.created_at}</span></div>
+                        </div>`;
+                    }).join('');
+                }
+
+                const totalPages = Math.ceil(data.total / data.pageSize);
+                document.getElementById('page-info').textContent = `共 ${data.total} 条，第 ${currentPage}/${totalPages} 页`;
+                const btns = document.getElementById('page-btns');
+                btns.innerHTML = '';
+                const prev = document.createElement('button');
+                prev.textContent = '‹'; prev.disabled = currentPage <= 1;
+                prev.onclick = () => loadRecords(currentPage - 1);
+                btns.appendChild(prev);
+                for (let p = Math.max(1, currentPage - 1); p <= Math.min(totalPages, currentPage + 1); p++) {
+                    const b = document.createElement('button');
+                    b.textContent = p; b.className = p === currentPage ? 'active' : '';
+                    b.onclick = () => loadRecords(p); btns.appendChild(b);
+                }
+                const next = document.createElement('button');
+                next.textContent = '›'; next.disabled = currentPage >= totalPages;
+                next.onclick = () => loadRecords(currentPage + 1);
+                btns.appendChild(next);
+            } catch (e) {
+                document.getElementById('record-list').innerHTML = '<div class="empty-state" style="color:#c62828;">加载失败</div>';
+            }
+        }
+
+        function exportCSV() {
+            const params = new URLSearchParams();
+            const s = document.getElementById('f-start').value;
+            const e = document.getElementById('f-end').value;
+            if (s) params.set('startDate', s);
+            if (e) params.set('endDate', e);
+            window.location.href = `${API_BASE}/export?${params}`;
+        }
+
+        loadStats();
+        loadRecords(1);
+    </script>
+</body>
+</html>

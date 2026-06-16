@@ -1,0 +1,57 @@
+<!--pages/quiz/quiz.wxml-->
+<view class="container">
+  <!-- 顶部进度条 -->
+  <view class="progress-bar">
+    <view class="progress-fill" style="width: {{(currentIndex + 1) / questions.length * 100}}%"></view>
+  </view>
+
+  <!-- 题目信息栏 -->
+  <view class="info-bar">
+    <view class="question-num">第 {{currentIndex + 1}} / {{questions.length}} 题</view>
+    <view class="timer">
+      <text class="timer-icon">⏱</text>
+      <text class="timer-text">{{formatTime}}</text>
+    </view>
+  </view>
+
+  <!-- 题目内容 -->
+  <view class="question-card">
+    <view class="question-type">
+      <text class="type-tag" wx:if="{{currentQuestion.type === 'single'}}">单选题</text>
+      <text class="type-tag multi" wx:if="{{currentQuestion.type === 'multi'}}">多选题</text>
+      <text class="type-tag judge" wx:if="{{currentQuestion.type === 'judge'}}">判断题</text>
+    </view>
+    <view class="question-text">{{currentQuestion.question}}</view>
+    
+    <!-- 选项列表 -->
+    <view class="options-list">
+      <view 
+        class="option-item {{item.selected ? 'selected' : ''}} {{showAnswer ? (item.correct ? 'correct' : (item.selected ? 'wrong' : '')) : ''}}"
+        wx:for="{{currentQuestion.options}}"
+        wx:key="index"
+        bindtap="selectOption"
+        data-index="{{index}}"
+      >
+        <view class="option-letter">{{item.letter}}</view>
+        <view class="option-text">{{item.text}}</view>
+        <view class="option-icon" wx:if="{{showAnswer && item.correct}}">✓</view>
+        <view class="option-icon wrong-icon" wx:if="{{showAnswer && item.selected && !item.correct}}">✗</view>
+      </view>
+    </view>
+
+    <!-- 答案解析 -->
+    <view class="explanation" wx:if="{{showAnswer && currentQuestion.explanation}}">
+      <view class="explanation-title">解析：</view>
+      <view class="explanation-text">{{currentQuestion.explanation}}</view>
+    </view>
+  </view>
+
+  <!-- 底部按钮 -->
+  <view class="bottom-bar">
+    <button class="btn-prev" bindtap="prevQuestion" disabled="{{currentIndex === 0}}">上一题</button>
+    <button class="btn-next" bindtap="nextQuestion" wx:if="{{currentIndex < questions.length - 1}}">
+      {{answered ? '下一题' : '跳过'}}
+    </button>
+    <button class="btn-submit" bindtap="submitQuiz" wx:if="{{currentIndex === questions.length - 1}}">提交</button>
+  </view>
+</view>
