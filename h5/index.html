@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>自动化实验安全准入系统</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app" id="app">
+        <!-- 首页/登录页 -->
+        <div class="page page-index active" id="page-index">
+            <div class="header">
+                <img src="images/logo.png" alt="大连海事大学" class="logo" onerror="this.style.display='none'">
+                <h1 class="title">大连海事大学</h1>
+                <h2 class="subtitle">自动化实验室安全准入系统</h2>
+            </div>
+
+            <div class="card login-card">
+                <div class="lab-info" id="lab-info" style="display:none;">
+                    <span class="lab-label">当前实验室：</span>
+                    <span class="lab-name" id="lab-name-display"></span>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">学号</label>
+                    <input type="text" class="form-input" id="student-id" placeholder="请输入学号" inputmode="numeric">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">姓名</label>
+                    <input type="text" class="form-input" id="student-name" placeholder="请输入姓名">
+                </div>
+
+                <div class="form-group" id="lab-select-group">
+                    <label class="form-label">实验室</label>
+                    <select class="form-input form-select" id="lab-select">
+                        <option value="">请选择实验室</option>
+                        <option value="自动化基础实验室(205)">自动化基础实验室(205)</option>
+                    </select>
+                </div>
+
+                <button class="btn btn-primary" id="btn-start" disabled>开始答题</button>
+            </div>
+
+            <div class="footer">
+                <p>© 大连海事大学 自动化实验教学中心</p>
+            </div>
+        </div>
+
+        <!-- 答题页 -->
+        <div class="page page-quiz" id="page-quiz">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+
+            <div class="quiz-header">
+                <span class="question-num" id="question-num">第 1/10 题</span>
+                <span class="timer" id="timer">⏱ 00:00</span>
+            </div>
+
+            <div class="card question-card">
+                <div class="question-type">
+                    <span class="type-tag" id="type-tag">单选题</span>
+                </div>
+                <div class="question-text" id="question-text"></div>
+
+                <div class="options-list" id="options-list"></div>
+
+                <div class="explanation" id="explanation" style="display:none;">
+                    <div class="explanation-title">💡 解析：</div>
+                    <div class="explanation-text" id="explanation-text"></div>
+                </div>
+            </div>
+
+            <div class="quiz-footer">
+                <button class="btn btn-secondary" id="btn-prev" disabled>上一题</button>
+                <button class="btn btn-primary" id="btn-next">下一题</button>
+            </div>
+        </div>
+
+        <!-- 结果页 -->
+        <div class="page page-result" id="page-result">
+            <div class="result-card" id="result-card">
+                <div class="result-icon" id="result-icon">✓</div>
+                <div class="result-title" id="result-title">恭喜通过！</div>
+                <div class="result-desc" id="result-desc">您已通过安全知识考核</div>
+
+                <div class="score-circle" id="score-circle">
+                    <div class="score-number" id="score-number">100</div>
+                    <div class="score-unit">分</div>
+                </div>
+
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="stat-correct">10/10</div>
+                        <div class="stat-label">正确题数</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="stat-time">0分0秒</div>
+                        <div class="stat-label">用时</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="stat-result">合格</div>
+                        <div class="stat-label">结果</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card info-card">
+                <div class="info-title">考核信息</div>
+                <div class="info-row"><span class="info-label">学号：</span><span class="info-value" id="info-sid"></span></div>
+                <div class="info-row"><span class="info-label">姓名：</span><span class="info-value" id="info-name"></span></div>
+                <div class="info-row"><span class="info-label">实验室：</span><span class="info-value" id="info-lab"></span></div>
+                <div class="info-row"><span class="info-label">考核时间：</span><span class="info-value" id="info-time"></span></div>
+                <div class="info-row"><span class="info-label">合格线：</span><span class="info-value">80分</span></div>
+            </div>
+
+            <!-- 准入凭证 -->
+            <div class="card permit-card" id="permit-card" style="display:none;">
+                <div class="permit-header">实验室安全准入凭证</div>
+                <div class="permit-body">
+                    <div class="permit-center">大连海事大学 自动化实验教学中心</div>
+                    <div class="permit-info" id="permit-info"></div>
+                    <div class="permit-valid" id="permit-valid"></div>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-danger" id="btn-retry" style="display:none;" onclick="retryQuiz()">重新答题</button>
+                <button class="btn btn-primary" onclick="goHome()">返回首页</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/questions.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

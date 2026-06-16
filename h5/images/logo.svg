@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140" viewBox="0 0 140 140">
+  <circle cx="70" cy="70" r="66" fill="#fff" stroke="#1a73e8" stroke-width="3"/>
+  <circle cx="70" cy="70" r="58" fill="none" stroke="#1a73e8" stroke-width="1.5"/>
+  <text x="70" y="45" text-anchor="middle" font-family="SimHei, sans-serif" font-size="12" fill="#1a73e8">大连海事大学</text>
+  <text x="70" y="65" text-anchor="middle" font-family="SimHei, sans-serif" font-size="11" fill="#333">自动化</text>
+  <text x="70" y="82" text-anchor="middle" font-family="SimHei, sans-serif" font-size="11" fill="#333">实验教学中心</text>
+  <text x="70" y="105" text-anchor="middle" font-family="Arial, sans-serif" font-size="7" fill="#666">DALIAN MARITIME UNIVERSITY</text>
+</svg>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>二维码生成 - 自动化实验安全准入系统</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
+            background: #f5f5f5;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            color: #1a73e8;
+            margin-bottom: 8px;
+            font-size: 24px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+        }
+        .instructions {
+            background: #e3f2fd;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 30px;
+        }
+        .instructions h3 {
+            color: #1a73e8;
+            margin-bottom: 12px;
+        }
+        .instructions ol {
+            padding-left: 20px;
+            color: #333;
+            line-height: 2;
+        }
+        .instructions code {
+            background: #fff;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+        .qr-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+        .qr-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .qr-card h4 {
+            color: #333;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+        .qr-placeholder {
+            width: 160px;
+            height: 160px;
+            margin: 0 auto 12px;
+            border: 2px dashed #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            background: #fafafa;
+        }
+        .qr-placeholder canvas {
+            width: 150px;
+            height: 150px;
+        }
+        .qr-url {
+            font-size: 11px;
+            color: #999;
+            word-break: break-all;
+        }
+        .btn-print {
+            display: block;
+            width: 200px;
+            margin: 40px auto 0;
+            padding: 12px;
+            background: #1a73e8;
+            color: #fff;
+            border: none;
+            border-radius: 24px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .btn-print:hover { background: #1565c0; }
+        .note {
+            margin-top: 30px;
+            padding: 20px;
+            background: #fffde7;
+            border-radius: 12px;
+            border-left: 4px solid #ffc107;
+        }
+        .note h4 { color: #f57c00; margin-bottom: 8px; }
+        .note p { color: #666; font-size: 14px; line-height: 1.8; }
+        @media print {
+            body { background: #fff; }
+            .instructions, .note, .btn-print { display: none; }
+            .qr-grid { gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>自动化实验安全准入系统</h1>
+        <p class="subtitle">二维码生成与部署指南</p>
+
+        <div class="instructions">
+            <h3>📋 部署步骤</h3>
+            <ol>
+                <li>将 <code>h5</code> 文件夹部署到学校Web服务器（或任何静态托管服务）</li>
+                <li>假设部署后地址为 <code>https://your-server.edu.cn/safety/</code></li>
+                <li>每个实验室的二维码链接格式为：<code>https://your-server.edu.cn/safety/?lab=实验室名称</code></li>
+                <li>用下方工具生成二维码，打印后张贴在实验室门口</li>
+                <li>学生用手机扫码即可打开答题页面</li>
+            </ol>
+        </div>
+
+        <div class="qr-grid" id="qr-grid">
+            <!-- 动态生成 -->
+        </div>
+
+        <button class="btn-print" onclick="window.print()">🖨️ 打印所有二维码</button>
+
+        <div class="note">
+            <h4>💡 提示</h4>
+            <p>
+                • 二维码内容就是一个网页链接，用任何二维码生成工具都可以生成<br>
+                • 推荐使用草料二维码（cli.im）等在线工具，可以美化并嵌入校徽<br>
+                • 如果没有服务器，也可以用 GitHub Pages（免费）托管这个网页<br>
+                • 本页面下方的二维码需要你修改 BASE_URL 后才能正确使用
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // ⚠️ 修改此处为你的实际部署地址
+        const BASE_URL = 'http://20.51.254.65/safety/';
+
+        const labs = [
+            '自动化基础实验室(205)'
+        ];
+
+        const grid = document.getElementById('qr-grid');
+        labs.forEach(lab => {
+            const url = `${BASE_URL}?lab=${encodeURIComponent(lab)}`;
+            const card = document.createElement('div');
+            card.className = 'qr-card';
+            card.innerHTML = `
+                <h4>${lab}</h4>
+                <div class="qr-placeholder">
+                    <div style="color:#999; font-size:12px; padding:10px; text-align:center;">
+                        将链接复制到<br>草料二维码等工具<br>生成二维码
+                    </div>
+                </div>
+                <div class="qr-url">${url}</div>
+            `;
+            grid.appendChild(card);
+        });
+    </script>
+</body>
+</html>
